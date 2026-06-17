@@ -1,46 +1,77 @@
-# Astro Starter Kit: Basics
+# Astro Website Starter
+
+A production-ready Astro 6.x starter template with a Vercel-inspired design system and pre-configured Claude Code skills for AI-assisted development.
+
+## What's included
+
+- **Astro 6.x** with strict TypeScript
+- **Vercel-inspired design system** (`DESIGN.md`) — full color palette, typography scale, spacing, and motion specs
+- **Claude Code skills** pre-installed:
+  - [`tailwind-4-docs`](https://github.com/Lombiq/Tailwind-Agent-Skills) — Tailwind CSS v4 official docs
+  - [`web-design-guidelines`](https://github.com/nexu-io/open-design) — Vercel engineering team's design standards
+
+## Use this template
+
+### Via Claude Code skill (recommended)
+
+If you have the `init-website` skill installed:
+
+```
+/init-website my-project
+```
+
+### Via GitHub CLI
 
 ```sh
-npm create astro@latest -- --template basics
+gh repo create my-project --template UtkarshNawalgaria/astro-website-starter --clone
+cd my-project
+npm install
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+### Manual clone
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```sh
+git clone https://github.com/UtkarshNawalgaria/astro-website-starter my-project
+cd my-project
+rm -rf .git && git init
+npm install
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Commands
 
-## 🧞 Commands
+```sh
+npm run dev       # Start dev server at localhost:4321
+npm run build     # Build for production
+npm run preview   # Preview production build
+```
 
-All commands are run from the root of the project, from a terminal:
+## Project structure
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+```
+src/
+  assets/        — SVGs and static images
+  components/    — Reusable Astro components
+  layouts/       — Page layout wrappers
+  pages/         — File-based routes
+public/          — Static assets (favicon, fonts, etc.)
+DESIGN.md        — Design system specification
+CLAUDE.md        — Claude Code project instructions
+skills-lock.json — Installed Claude Code skills
+```
 
-## 👀 Want to learn more?
+## Design system
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Open `DESIGN.md` for the complete design specification including colors, typography, spacing, shadows, and motion. This file is the source of truth for all visual decisions in the project.
+
+## Claude Code skills setup
+
+The `tailwind-4-docs` skill requires a one-time initialization to download the docs snapshot:
+
+```sh
+python .claude/skills/tailwind-4-docs/scripts/sync_tailwind_docs.py --accept-docs-license
+```
+
+## Requirements
+
+- Node.js >=22.12.0
+- npm
